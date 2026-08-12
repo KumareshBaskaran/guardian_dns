@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuardianDNS Dashboard</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 20px;
+        }
+        .header h1 { color: #1c1e21; }
+        .header p { color: #606770; font-size: 1.1em; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f5f6f7;
+            font-weight: 600;
+        }
+        tr:hover {
+            background-color: #f5f6f7;
+        }
+        .status-blocked {
+            color: #fff;
+            background-color: #fa383e;
+            padding: 5px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .status-allowed {
+            color: #fff;
+            background-color: #52c41a;
+            padding: 5px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>GuardianDNS Dashboard</h1>
+            <p>A real-time log of recent DNS queries on your network.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Source IP</th>
+                    <th>Queried Domain</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- This is the Jinja2 template loop. -->
+                <!-- It will loop through each 'entry' in the 'log_entries' list we passed from Python. -->
+                {% for entry in log_entries %}
+                    <tr>
+                        <td>{{ entry['timestamp'] }}</td>
+                        <td>{{ entry['user_ip'] }}</td>
+                        <td>{{ entry['domain'] }}</td>
+                        <td>
+                            <!-- We use an 'if' statement to change the style based on the 'is_blocked' value. -->
+                            {% if entry['is_blocked'] %}
+                                <span class="status-blocked">BLOCKED</span>
+                            {% else %}
+                                <span class="status-allowed">ALLOWED</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

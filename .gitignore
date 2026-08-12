@@ -1,0 +1,37 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Runtime data — DO NOT COMMIT
+# These are generated while the app runs and contain real network activity
+# from the machine it runs on (observed IPs, DNS queries, timestamps).
+activity.json
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Environment / secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*
+
+# Backup of pre-cleanup git history (kept locally, never pushed)
+.git_backup_old/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
